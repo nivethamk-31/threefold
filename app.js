@@ -63,19 +63,34 @@
   }
 
   var items = loadItems();
+  var searchQuery = '';
 
   function renderItems() {
     var listEl = document.getElementById('ingredient-list');
     var emptyEl = document.getElementById('empty-message');
     listEl.innerHTML = '';
 
+    var query = searchQuery.trim().toLowerCase();
+    var visibleItems = query
+      ? items.filter(function (item) {
+          return item.name.toLowerCase().indexOf(query) !== -1;
+        })
+      : items;
+
     if (items.length === 0) {
+      emptyEl.textContent = 'No ingredients yet.';
+      emptyEl.hidden = false;
+      return;
+    }
+
+    if (visibleItems.length === 0) {
+      emptyEl.textContent = 'No matching ingredient found.';
       emptyEl.hidden = false;
       return;
     }
 
     emptyEl.hidden = true;
-    items.forEach(function (item) {
+    visibleItems.forEach(function (item) {
       var li = document.createElement('li');
       li.className = 'ingredient-card';
 
@@ -138,7 +153,20 @@
         }
         item.remainingQty = formatNumber(Math.max(0, item.remainingQty - usedValue));
         saveItems(items);
-        renderItems();
+        var searchInput = document.getElementById('search-input');
+  searchInput.addEventListener('input', function () {
+    searchQuery = searchInput.value;
+    renderItems();
+  });
+
+  var clearSearchBtn = document.getElementById('clear-search');
+  clearSearchBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    searchQuery = '';
+    renderItems();
+  });
+
+  renderItems();
       });
 
       li.appendChild(top);
@@ -177,6 +205,32 @@
     nameInput.value = '';
     qtyInput.value = '';
     shelfInput.value = '';
+    var searchInput = document.getElementById('search-input');
+  searchInput.addEventListener('input', function () {
+    searchQuery = searchInput.value;
+    renderItems();
+  });
+
+  var clearSearchBtn = document.getElementById('clear-search');
+  clearSearchBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    searchQuery = '';
+    renderItems();
+  });
+
+  renderItems();
+  });
+
+  var searchInput = document.getElementById('search-input');
+  searchInput.addEventListener('input', function () {
+    searchQuery = searchInput.value;
+    renderItems();
+  });
+
+  var clearSearchBtn = document.getElementById('clear-search');
+  clearSearchBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    searchQuery = '';
     renderItems();
   });
 

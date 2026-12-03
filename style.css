@@ -193,6 +193,16 @@ input[type="text"]:focus {
   flex: 1;
 }
 
+.search-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.search-row .field {
+  flex: 1;
+}
+
 .empty-message {
   background: var(--surface);
   border: 1px dashed var(--border);
