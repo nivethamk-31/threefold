@@ -2,13 +2,13 @@
 
 ## Handoff note
 
-- Done: nothing yet
-- Next: Part 1
+- Done: Part 1
+- Next: Part 2
 - Known problem: none yet
 
 ## Parts
 
-- [ ] **Part 1: Main view with sample data.** GrocyGo opens with cool colours and shows cardamom (20 grams, 5th shelf), ghee (500 ml, 1st shelf), and tea powder (250 grams, 3rd shelf). Checks: none yet.
+- [x] **Part 1: Main view with sample data.** GrocyGo opens with cool colours and shows cardamom (20 grams, 5th shelf), ghee (500 ml, 1st shelf), and tea powder (250 grams, 3rd shelf). Checks: none yet.
 - [ ] **Part 2: Ingredient tracker.** Add an ingredient with its quantity and shelf, enter how much was used, see the remaining quantity update, and keep it saved. Checks: 2.
 - [ ] **Part 3: Storage finder.** Search for an ingredient by name to see its available quantity and shelf location. Checks: 1.
 - [ ] **Part 4: Low-stock list.** View ingredients that are below 5% of their restocked quantity or finished. Checks: 3.
