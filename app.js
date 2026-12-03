@@ -64,21 +64,46 @@
 
   var items = loadItems();
   var searchQuery = '';
+  var activeView = 'all';
+
+  function isLowStock(item) {
+    if (item.remainingQty <= 0) {
+      return true;
+    }
+    return item.restockedQty > 0 && item.remainingQty < item.restockedQty * 0.05;
+  }
 
   function renderItems() {
     var listEl = document.getElementById('ingredient-list');
     var emptyEl = document.getElementById('empty-message');
+    var headingEl = document.getElementById('ingredients-heading');
+    var tabAllBtn = document.getElementById('tab-all');
+    var tabLowBtn = document.getElementById('tab-low');
+
+    var lowStockItems = items.filter(isLowStock);
+    tabLowBtn.textContent = 'Low-stock list (' + lowStockItems.length + ')';
+    tabAllBtn.classList.toggle('active', activeView === 'all');
+    tabLowBtn.classList.toggle('active', activeView === 'low');
+    headingEl.textContent = activeView === 'low' ? 'Low-stock list' : 'All ingredients';
+
     listEl.innerHTML = '';
 
+    var baseItems = activeView === 'low' ? lowStockItems : items;
     var query = searchQuery.trim().toLowerCase();
     var visibleItems = query
-      ? items.filter(function (item) {
+      ? baseItems.filter(function (item) {
           return item.name.toLowerCase().indexOf(query) !== -1;
         })
-      : items;
+      : baseItems;
 
     if (items.length === 0) {
       emptyEl.textContent = 'No ingredients yet.';
+      emptyEl.hidden = false;
+      return;
+    }
+
+    if (activeView === 'low' && lowStockItems.length === 0) {
+      emptyEl.textContent = 'No low-stock or finished ingredients.';
       emptyEl.hidden = false;
       return;
     }
@@ -109,12 +134,23 @@
       info.appendChild(nameEl);
       info.appendChild(shelfEl);
 
+      var badges = document.createElement('div');
+      badges.className = 'card-badges';
+
       var qtyEl = document.createElement('span');
       qtyEl.className = 'ingredient-qty';
       qtyEl.textContent = item.remainingQty + ' ' + item.unit + ' left';
+      badges.appendChild(qtyEl);
+
+      if (isLowStock(item)) {
+        var statusEl = document.createElement('span');
+        statusEl.className = 'status-badge';
+        statusEl.textContent = item.remainingQty <= 0 ? 'Finished' : 'Low stock';
+        badges.appendChild(statusEl);
+      }
 
       top.appendChild(info);
-      top.appendChild(qtyEl);
+      top.appendChild(badges);
 
       var useForm = document.createElement('form');
       useForm.className = 'use-form';
@@ -163,6 +199,16 @@
   clearSearchBtn.addEventListener('click', function () {
     searchInput.value = '';
     searchQuery = '';
+    renderItems();
+  });
+
+  document.getElementById('tab-all').addEventListener('click', function () {
+    activeView = 'all';
+    renderItems();
+  });
+
+  document.getElementById('tab-low').addEventListener('click', function () {
+    activeView = 'low';
     renderItems();
   });
 
@@ -218,6 +264,16 @@
     renderItems();
   });
 
+  document.getElementById('tab-all').addEventListener('click', function () {
+    activeView = 'all';
+    renderItems();
+  });
+
+  document.getElementById('tab-low').addEventListener('click', function () {
+    activeView = 'low';
+    renderItems();
+  });
+
   renderItems();
   });
 
@@ -231,6 +287,16 @@
   clearSearchBtn.addEventListener('click', function () {
     searchInput.value = '';
     searchQuery = '';
+    renderItems();
+  });
+
+  document.getElementById('tab-all').addEventListener('click', function () {
+    activeView = 'all';
+    renderItems();
+  });
+
+  document.getElementById('tab-low').addEventListener('click', function () {
+    activeView = 'low';
     renderItems();
   });
 
