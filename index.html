@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GrocyGo</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div class="app">
@@ -14,6 +14,34 @@
     </header>
 
     <main>
+      <section class="panel" aria-labelledby="add-heading">
+        <h2 id="add-heading" class="section-title">Add ingredient</h2>
+        <form id="add-form" class="add-form" novalidate>
+          <div class="field">
+            <label for="ing-name">Ingredient name</label>
+            <input id="ing-name" name="name" type="text" placeholder="e.g. cardamom">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ing-qty">Quantity</label>
+              <input id="ing-qty" name="qty" type="text" inputmode="decimal" placeholder="e.g. 20">
+            </div>
+            <div class="field">
+              <label for="ing-unit">Unit</label>
+              <input id="ing-unit" name="unit" type="text" value="grams" placeholder="e.g. grams or ml">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ing-shelf">Storage location</label>
+            <input id="ing-shelf" name="shelf" type="text" placeholder="e.g. 5th shelf">
+          </div>
+
+          <button type="submit" class="btn-primary">Add ingredient</button>
+        </form>
+      </section>
+
       <section aria-labelledby="ingredients-heading">
         <h2 id="ingredients-heading" class="section-title">All ingredients</h2>
         <ul id="ingredient-list" class="ingredient-list"></ul>
@@ -21,9 +49,9 @@
       </section>
     </main>
 
-    <footer id="version">Part 1</footer>
+    <footer id="version">Part 2</footer>
   </div>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

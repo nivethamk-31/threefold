@@ -5,6 +5,7 @@
   --text: #142c36;
   --muted: #4b6b78;
   --accent: #1d7a8c;
+  --accent-dark: #155c6a;
   --accent-soft: #d4eef2;
   --border: #c5dfe4;
 }
@@ -50,10 +51,86 @@ body {
   color: #dff4f7;
 }
 
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
 .section-title {
   margin: 0 0 12px;
   font-size: 1.05rem;
   color: var(--muted);
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fcfd;
+  color: var(--text);
+}
+
+input[type="text"]:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-primary,
+.btn-secondary {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-secondary {
+  background: var(--surface-soft);
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  background: var(--accent-soft);
 }
 
 .ingredient-list {
@@ -62,7 +139,7 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ingredient-card {
@@ -71,8 +148,14 @@ body {
   border-radius: 14px;
   padding: 14px 16px;
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-top {
+  display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
 }
 
@@ -90,12 +173,24 @@ body {
 
 .ingredient-qty {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-dark);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   padding: 6px 12px;
   border-radius: 999px;
   white-space: nowrap;
+}
+
+.use-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--surface-soft);
+}
+
+.use-form .field {
+  flex: 1;
 }
 
 .empty-message {

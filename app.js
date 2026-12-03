@@ -54,7 +54,17 @@
     }
   }
 
-  function renderItems(items) {
+  function saveItems(items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
+
+  function formatNumber(num) {
+    return Math.round(num * 100) / 100;
+  }
+
+  var items = loadItems();
+
+  function renderItems() {
     var listEl = document.getElementById('ingredient-list');
     var emptyEl = document.getElementById('empty-message');
     listEl.innerHTML = '';
@@ -68,6 +78,9 @@
     items.forEach(function (item) {
       var li = document.createElement('li');
       li.className = 'ingredient-card';
+
+      var top = document.createElement('div');
+      top.className = 'card-top';
 
       var info = document.createElement('div');
       var nameEl = document.createElement('div');
@@ -83,14 +96,89 @@
 
       var qtyEl = document.createElement('span');
       qtyEl.className = 'ingredient-qty';
-      qtyEl.textContent = item.remainingQty + ' ' + item.unit;
+      qtyEl.textContent = item.remainingQty + ' ' + item.unit + ' left';
 
-      li.appendChild(info);
-      li.appendChild(qtyEl);
+      top.appendChild(info);
+      top.appendChild(qtyEl);
+
+      var useForm = document.createElement('form');
+      useForm.className = 'use-form';
+      useForm.noValidate = true;
+
+      var usedField = document.createElement('div');
+      usedField.className = 'field';
+
+      var usedLabel = document.createElement('label');
+      var inputId = 'used-' + item.id;
+      usedLabel.setAttribute('for', inputId);
+      usedLabel.textContent = 'Quantity used (' + item.unit + ')';
+
+      var usedInput = document.createElement('input');
+      usedInput.id = inputId;
+      usedInput.type = 'text';
+      usedInput.setAttribute('inputmode', 'decimal');
+      usedInput.placeholder = 'e.g. 16';
+
+      usedField.appendChild(usedLabel);
+      usedField.appendChild(usedInput);
+
+      var updateBtn = document.createElement('button');
+      updateBtn.type = 'submit';
+      updateBtn.className = 'btn-secondary';
+      updateBtn.textContent = 'Update';
+
+      useForm.appendChild(usedField);
+      useForm.appendChild(updateBtn);
+
+      useForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var usedValue = Number(usedInput.value.trim());
+        if (isNaN(usedValue) || usedInput.value.trim() === '' || usedValue < 0) {
+          return;
+        }
+        item.remainingQty = formatNumber(Math.max(0, item.remainingQty - usedValue));
+        saveItems(items);
+        renderItems();
+      });
+
+      li.appendChild(top);
+      li.appendChild(useForm);
       listEl.appendChild(li);
     });
   }
 
-  var items = loadItems();
-  renderItems(items);
+  var addForm = document.getElementById('add-form');
+  addForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var nameInput = document.getElementById('ing-name');
+    var qtyInput = document.getElementById('ing-qty');
+    var unitInput = document.getElementById('ing-unit');
+    var shelfInput = document.getElementById('ing-shelf');
+
+    var name = nameInput.value.trim();
+    var qty = Number(qtyInput.value.trim());
+    var unit = unitInput.value.trim() || 'grams';
+    var shelf = shelfInput.value.trim() || 'Kitchen';
+
+    if (!name || isNaN(qty) || qtyInput.value.trim() === '' || qty < 0) {
+      return;
+    }
+
+    items.push({
+      id: 'item-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+      name: name,
+      restockedQty: formatNumber(qty),
+      remainingQty: formatNumber(qty),
+      unit: unit,
+      shelf: shelf
+    });
+
+    saveItems(items);
+    nameInput.value = '';
+    qtyInput.value = '';
+    shelfInput.value = '';
+    renderItems();
+  });
+
+  renderItems();
 })();
